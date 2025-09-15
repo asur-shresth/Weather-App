@@ -1,0 +1,111 @@
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: sans-serif;
+  color: #fff;
+  background-color: #2f2f2f;
+}
+
+.container {
+  width: auto;
+  max-width: 450px;
+  padding: 20px;
+}
+
+.card {
+  border-radius: 30px;
+  background: #343434;
+  box-shadow: 5px 5px 15px #191b1b, -5px -5px 15px #595959;
+  padding: 20px;
+  text-align: center;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+/* 🔍 Search Box Style */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px; /* updated from bottom to top */
+  width: 100%;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 8px 12px;
+  border-radius: 15px;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-box button {
+  background-color: #4a4a4a;
+  border: none;
+  border-radius: 50%;
+  padding: 10px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.search-box button:hover {
+  background-color: #666;
+}
+
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.card h6 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  text-transform: capitalize;
+}
+
+.card h4 {
+  font-size: 3rem;
+  font-weight: 400;
+  margin: 0.5rem 0;
+}
+
+.card img#icon {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  margin: 10px auto;
+  display: none;
+}
+
+button.refresh {
+  width: 60px;
+  height: 60px;
+  background: transparent;
+  border: 0;
+  color: #9c9c9d;
+  font-size: 24px;
+  border-radius: 50%;
+  box-shadow: 10px 4px 10px #252525, 5px 5px 18px #4a4a4a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+button.refresh:hover {
+  box-shadow: inset 10px 4px 10px #252525, inset 5px 5px 18px #4a4a4a;
+}

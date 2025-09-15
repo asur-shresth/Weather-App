@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Weather API</title>
+  <link rel="stylesheet" href="style.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2><i class="fa-solid fa-location-dot"></i> <span id="location">Loading...</span></h2>
+      <h6 id="weather">Loading...</h6>
+      <h4><span id="temp">--</span><sup>°</sup>C</h4>
+      <img src="" id="icon" alt="Weather Icon" />
+
+      
+      <button onclick="fetchWeatherData(currentCity)" class="refresh">
+        <i class="fa-solid fa-rotate-right"></i>
+      </button>
+
+     
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name..." />
+        <button onclick="handleSearch()">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentCity = "Pune"; 
+
+    function fetchWeatherData(city) {
+      document.getElementById("location").innerText = "Loading...";
+      document.getElementById("weather").innerText = "Loading...";
+      document.getElementById("temp").innerText = "--";
+      const iconImg = document.getElementById("icon");
+      iconImg.src = "";
+      iconImg.alt = "Weather Icon";
+      iconImg.style.display = 'none';
+
+      const apiKey = "b006ab0a64684f47b7330150251304"; // Your API key
+      const apiURL = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${city}`;
+
+      fetch(apiURL)
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`HTTP error! Status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then((data) => {
+          if (data && data.location && data.current) {
+            currentCity = city;
+            document.getElementById("location").innerText = data.location.name;
+            document.getElementById("weather").innerText = data.current.condition.text;
+            document.getElementById("temp").innerText = Math.round(data.current.temp_c);
+            const iconURL = "https:" + data.current.condition.icon;
+            iconImg.onload = () => {
+              iconImg.style.display = 'block';
+            };
+            iconImg.onerror = () => {
+              iconImg.alt = "Weather icon unavailable";
+            };
+            iconImg.src = iconURL;
+          } else {
+            throw new Error("Incomplete data structure from WeatherAPI");
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching weather data:", error);
+          document.getElementById("location").innerText = city;
+          document.getElementById("weather").innerText = "Data unavailable";
+          document.getElementById("temp").innerText = "--";
+        });
+    }
+
+    function handleSearch() {
+      const city = document.getElementById("cityInput").value.trim();
+      if (city) {
+        fetchWeatherData(city);
+      }
+    }
+
+    // Handle Enter key in input
+    document.addEventListener("DOMContentLoaded", () => {
+      fetchWeatherData(currentCity);
+      document.getElementById("cityInput").addEventListener("keypress", function (e) {
+        if (e.key === "Enter") {
+          handleSearch();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
